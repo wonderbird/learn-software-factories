@@ -115,3 +115,7 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/vim,visualstudiocode,windows,macos,linux
+
+### oh-my-claudecode ###
+# Local runtime state
+.omc/
