@@ -122,8 +122,8 @@ reference with its firewall script.
 **Exit criteria:**
 
 - **W4.1:** Holdout tests live outside the agent's mount and are injected only
-  for the gate run. Every holdout fails on the base branch, so a pass shows
-  that the change did the work.
+  for the gate run. Every holdout for new behaviour fails on the base branch,
+  so a pass shows that the change did the work.
 - **W4.2:** `CHARTER.md` in the target repository lists protected paths
   (`tests/`, `gates.sh`, workflows, project files). The gate fails when the diff
   touches one of them.
