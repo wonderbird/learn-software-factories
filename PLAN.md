@@ -2,7 +2,8 @@
 
 ## Goal
 
-By the end of week 8, you operate a personal dark software factory. You label an
+By the end of week 8, you operate a personal dark software factory that runs
+unattended from issue to draft PR, while a human still merges. You label an
 issue `factory-ready` in any repository that follows the gate contract. A
 sandboxed agent implements it. Gates the agent cannot alter judge the result,
 including holdout tests the agent never saw. The factory then opens a draft PR
