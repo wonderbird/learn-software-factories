@@ -188,9 +188,17 @@ reference with its firewall script.
 
 | Week | Source | Status |
 | ---- | ------ | ------ |
-| W1 | Addy Osmani, _Agent Engineer_, lesson 15 `AGENTS.md`: <https://addyosmani.com/agents/15-agents-md/> | verified |
-| W2, W3 | Claude Code documentation: headless mode, settings and permissions, hooks, devcontainer reference | verify before use |
-| W5 | HumanLayer, _12-Factor Agents_ (`humanlayer/12-factor-agents`) | verify before use |
-| W7 | `anthropics/claude-code-action` | verify before use |
+| W1 | Addy Osmani, _Agent Engineer_, lesson 15 `AGENTS.md`: <https://addyosmani.com/agents/15-agents-md/>. At most 150 lines: commands, testing, structure, code style, git workflow and "Do Not Modify" boundaries | verified |
+| W2, W3 | Claude Code documentation: [headless mode](https://code.claude.com/docs/en/headless), [permissions](https://code.claude.com/docs/en/permissions), [hooks](https://code.claude.com/docs/en/hooks), [devcontainer reference](https://code.claude.com/docs/en/devcontainer) with `init-firewall.sh`. Permission deny rules do not stop subprocesses, so the W4.2 gate check stays the authority on protected paths | verified |
+| W3, W4 | `addyosmani/factory`, a reference factory for Claude Code with `gates.sh`, a charter with protected paths and `factory:*` labels: <https://github.com/addyosmani/factory>. Read it after your own W3.1 attempt | verified |
+| W3, W5 | Justin Young (Anthropic), _Effective harnesses for long-running agents_, Nov 2025: <https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents> | verified |
+| W4 | Justin McCarthy (StrongDM), _Software Factories And The Agentic Moment_, Feb 2026, scenarios kept outside the codebase as holdouts: <https://factory.strongdm.ai>; Simon Willison's analysis: <https://simonwillison.net/2026/Feb/7/software-factory/> | verified |
+| W5 | HumanLayer, _12-Factor Agents_: <https://github.com/humanlayer/12-factor-agents> | verified |
+| W5 | Birgitta Böckeler, _Understanding Spec-Driven Development_, Oct 2025, input for the W5.3 hypothesis: <https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html> | verified |
+| W6 | Geoffrey Huntley, _Ralph Wiggum as a "software engineer"_, Jul 2025, the origin of the ralph loop: <https://ghuntley.com/ralph/> | verified |
+| W6 | Prithvi Rajasekaran (Anthropic), _Harness design for long-running application development_, Mar 2026, cost of each harness layer: <https://www.anthropic.com/engineering/harness-design-long-running-apps> | verified |
+| W7 | Claude Code GitHub Actions, `anthropics/claude-code-action@v1`: <https://code.claude.com/docs/en/github-actions>. It has no built-in label trigger, and the triggering actor needs write access | verified |
+| W7 | Eric Zakariasson (Cursor), _Building your own software factory_, AI Engineer Europe 2026: <https://www.youtube.com/watch?v=rnDm57Py54A> | verified |
 | W8 | Michael Feathers, _Working Effectively with Legacy Code_, characterization tests | book |
-| open | `addyosmani/factory`; Dex Horthy, _Harness Engineering Is Not Enough_ | unverified, may not exist as described |
+| W8 | Dex Horthy (HumanLayer), _Harness Engineering is not Enough: Why Software Factories Fail_, AI Engineer World's Fair 2026: <https://www.youtube.com/watch?v=Ib5GBkD555M> | verified |
+| W8 | Ryan Lopopolo (OpenAI), _Harness engineering_, Feb 2026: <https://openai.com/index/harness-engineering/> | verified |
