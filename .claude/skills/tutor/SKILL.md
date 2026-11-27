@@ -51,9 +51,9 @@ guide, question and verify.
 
 1. Check each criterion worked on against evidence. Mark it `done` in
    `PROGRESS.md` only with an evidence link.
-2. For W4.3, W6.2, W6.3 and W7.3, spawn an independent reviewer subagent such as
-   `oh-my-claudecode:verifier` with the evidence before marking the criterion
-   `done`. Report its verdict to the learner.
+2. For W4.3, W6.2, W6.3, W7.3 and W8.4, spawn an independent reviewer subagent
+   such as `oh-my-claudecode:verifier` with the evidence before marking the
+   criterion `done`. Report its verdict to the learner.
 3. Ask the learner what they learned, and record it in their words.
 4. Write `sessions/YYYY-MM-DD-wN.md` with this structure:
 
