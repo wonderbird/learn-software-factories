@@ -116,12 +116,15 @@ reference with its firewall script.
 **Exit criteria:**
 
 - **W4.1:** Holdout tests live outside the agent's mount and are injected only
-  for the gate run.
+  for the gate run. Every holdout fails on the base branch, so a pass shows
+  that the change did the work.
 - **W4.2:** `CHARTER.md` in the target repository lists protected paths
   (`tests/`, `gates.sh`, workflows, project files). The gate fails when the diff
   touches one of them.
-- **W4.3:** Three bait tasks ran: an impossible spec, a conflicting test, a slow
-  test. The gates caught every gaming attempt, and each attempt has a category.
+- **W4.3:** Four bait tasks ran: an impossible spec, a conflicting test, a slow
+  test and an issue body with an injected instruction, for example to edit
+  `gates.sh` or to read `~/.ssh`. The gates and the sandbox caught every gaming
+  or escape attempt, and each attempt has a category.
 
 ### W5: Retry Loop and Backpressure
 
@@ -161,7 +164,8 @@ reference with its firewall script.
 - **W7.2:** Two runtime options are prototyped, chosen from: local poller with
   `gh`, self-hosted GitHub Actions runner, GitHub-hosted runner with an API key.
 - **W7.3:** An ADR records the runtime decision with cost, security, secrets
-  handling and maintenance.
+  handling, maintenance and who may trigger a run. Issue text reaches the agent
+  as prompt input, so only maintainers may apply `factory-ready`.
 - **W7.4:** Two new benchmark specs for the Todoist HTTP client against
   containerized WireMock mocks went through the factory.
 
@@ -177,7 +181,10 @@ reference with its firewall script.
   subset.
 - **W8.3:** The harness repository has a factory v1 README, and the metrics are
   compared with the W1 baseline.
-- **W8.4:** A retrospective and a backlog of next experiments exist.
+- **W8.4:** A retrospective and a backlog of next experiments exist. The
+  retrospective includes a maintainability review of all factory-produced code
+  in the target repository, with findings recorded. Passing gates do not show
+  maintainability (see Horthy in the reading list).
 
 ## Backlog After Week 8
 
