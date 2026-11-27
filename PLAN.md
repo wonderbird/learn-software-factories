@@ -11,6 +11,11 @@ or escalates with `factory-blocked`.
 You also hold measured evidence about pass rate, cost and caught gaming
 attempts, and a recorded decision on where the factory runs.
 
+In the terms of Dan Shapiro's
+[Five Levels](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/),
+this factory is at Level 4: a human still reviews and merges every PR. Level 5,
+where no human reads the code, stays in the backlog.
+
 ## Constraints
 
 - **Time:** 8 weeks at about 5 h per week, 40 h in total. A typical week has 1 h
@@ -190,6 +195,13 @@ reference with its firewall script.
 
 - Live Toodledo and Todoist API synchronization with sandbox test accounts. This
   needs the secrets handling from the W7 runtime ADR.
+- Level 5 for one narrow, low-risk issue class: auto-merge without human
+  review. Prerequisites: holdout scenarios, a canary release with automatic
+  rollback and a W8.4 maintainability review without major findings. First
+  weigh the case for (StrongDM, OpenAI) against the case against (Horthy, and
+  Simon Willison at the
+  [Pragmatic Summit](https://simonwillison.net/2026/Mar/14/pragmatic-summit/):
+  "clear insanity").
 
 ## Reading List
 
