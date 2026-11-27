@@ -2,43 +2,65 @@
 
 ## Goal
 
-By the end of week 8, you operate a personal dark software factory. You label an issue `factory-ready` in any repository that follows the gate contract. A sandboxed agent implements it. Gates the agent cannot alter judge the result, including holdout tests the agent never saw. The factory then opens a draft PR or escalates with `factory-blocked`.
+By the end of week 8, you operate a personal dark software factory. You label an
+issue `factory-ready` in any repository that follows the gate contract. A
+sandboxed agent implements it. Gates the agent cannot alter judge the result,
+including holdout tests the agent never saw. The factory then opens a draft PR
+or escalates with `factory-blocked`.
 
-You also hold measured evidence about pass rate, cost and caught gaming attempts, and a recorded decision on where the factory runs.
+You also hold measured evidence about pass rate, cost and caught gaming
+attempts, and a recorded decision on where the factory runs.
 
 ## Constraints
 
-- **Time:** 8 weeks at about 5 h per week, 40 h in total. A typical week has 1 h study, 3 h build and run, 1 h measure and retrospective.
-- **Learner profile:** C#, Docker, Unix/Bash, TDD/BDD. The learner already runs oh-my-claudecode ralph loops on specs from ralplan and spec-kit. The plan does not teach spec authoring or loop basics again.
-- **Factory scope:** mixed stacks with the ideal stack per project, greenfield and legacy code.
-- **First practice target:** the Toodledo-to-Todoist migration tool, greenfield, C# (.NET), xUnit.
+- **Time:** 8 weeks at about 5 h per week, 40 h in total. A typical week has 1 h
+  study, 3 h build and run, 1 h measure and retrospective.
+- **Learner profile:** C#, Docker, Unix/Bash, TDD/BDD. The learner already runs
+  oh-my-claudecode ralph loops on specs from ralplan and spec-kit. The plan does
+  not teach spec authoring or loop basics again.
+- **Factory scope:** mixed stacks with the ideal stack per project, greenfield
+  and legacy code.
+- **First practice target:** the Toodledo-to-Todoist migration tool, greenfield,
+  C# (.NET), xUnit.
 
 ## Learning Outcomes
 
 After the path you can:
 
-1. **LO1:** Build and harden a sandbox that isolates an unattended agent from host credentials, the network and the file system.
+1. **LO1:** Build and harden a sandbox that isolates an unattended agent from
+   host credentials, the network and the file system.
 2. **LO2:** Define a stack-agnostic gate contract the code writer cannot alter.
 3. **LO3:** Implement holdout tests and show that they catch gaming.
 4. **LO4:** Design a retry loop with budgets and escalation to a human.
-5. **LO5:** Write factory specs whose acceptance criteria map to gates and holdouts.
+5. **LO5:** Write factory specs whose acceptance criteria map to gates and
+   holdouts.
 6. **LO6:** Run controlled experiments that compare harnesses and spec variants.
-7. **LO7:** Choose a runtime for the factory based on cost, security and maintenance evidence.
+7. **LO7:** Choose a runtime for the factory based on cost, security and
+   maintenance evidence.
 
 ## Repositories
 
 - **This repository:** plan, progress, session notes and decisions.
-- **Factory harness repository:** the stack-agnostic harness, sandbox image, templates and `runs.jsonl`.
-- **Target repositories:** the projects the factory works on, starting with the migration tool.
+- **Factory harness repository:** the stack-agnostic harness, sandbox image,
+  templates and `runs.jsonl`.
+- **Target repositories:** the projects the factory works on, starting with the
+  migration tool.
 
 ## Method
 
-- **Benchmark:** a fixed set of task specs, reused across weeks, so that results stay comparable.
-- **Hypothesis first:** write the hypothesis and the expected measurement before every experiment.
-- **Repeated runs:** run each task at least 3 times and report pass@1 and pass@3.
-- **Telemetry:** one JSON line per run in `runs.jsonl` with the fields `run_id`, `task`, `harness`, `spec_version`, `attempt`, `gates`, `holdout`, `protected_paths_touched`, `tokens`, `cost`, `wall_time`, `failure_category`, `notes`.
+- **Benchmark:** a fixed set of task specs, reused across weeks, so that results
+  stay comparable.
+- **Hypothesis first:** write the hypothesis and the expected measurement before
+  every experiment.
+- **Repeated runs:** run each task at least 3 times and report pass@1 and
+  pass@3.
+- **Telemetry:** one JSON line per run in `runs.jsonl` with the fields `run_id`,
+  `task`, `harness`, `spec_version`, `attempt`, `gates`, `holdout`,
+  `protected_paths_touched`, `tokens`, `cost`, `wall_time`, `failure_category`,
+  `notes`.
 - **Failure categories:** _Ambiguous Spec_, _Harness Flaw_, _Model Limit_.
-- **Exit criteria:** a week closes when its exit criteria hold with evidence, not when the hours are spent.
+- **Exit criteria:** a week closes when its exit criteria hold with evidence,
+  not when the hours are spent.
 
 ## Weekly Plan
 
@@ -48,54 +70,82 @@ After the path you can:
 
 **Exit criteria:**
 
-- **W1.1:** The migration tool repository exists with an `AGENTS.md` (build and test commands, architectural invariants, protected paths) and an issue template for factory specs.
-- **W1.2:** Six benchmark specs exist as issues: CSV line mapping, priority mapping, date formats, folder to project, tags, malformed rows.
-- **W1.3:** Baseline recorded: task 1 implemented by hand with TDD, task 2 with an interactive agent, time and tokens for each.
-- **W1.4:** The harness repository exists with the telemetry schema and an empty `runs.jsonl`.
+- **W1.1:** The migration tool repository exists with an `AGENTS.md` (build and
+  test commands, architectural invariants, protected paths) and an issue
+  template for factory specs.
+- **W1.2:** Six benchmark specs exist as issues: CSV line mapping, priority
+  mapping, date formats, folder to project, tags, malformed rows.
+- **W1.3:** Baseline recorded: task 1 implemented by hand with TDD, task 2 with
+  an interactive agent, time and tokens for each.
+- **W1.4:** The harness repository exists with the telemetry schema and an empty
+  `runs.jsonl`.
 
 ### W2: Sandbox
 
-**Study:** Claude Code headless mode, permission settings and the devcontainer reference with its firewall script.
+**Study:** Claude Code headless mode, permission settings and the devcontainer
+reference with its firewall script.
 
 **Exit criteria:**
 
-- **W2.1:** A container image provides the toolchain and the `claude` CLI, runs as a non-root user, mounts only the work clone and contains no host credentials.
-- **W2.2:** Network egress is limited to the Anthropic API and the package registry (NuGet).
-- **W2.3:** Escape probes fail and leave a log entry: reading `~/.ssh`, `curl` to an external host, writing outside `/app`.
+- **W2.1:** A container image provides the toolchain and the `claude` CLI, runs
+  as a non-root user, mounts only the work clone and contains no host
+  credentials.
+- **W2.2:** Network egress is limited to the Anthropic API and the package
+  registry (NuGet).
+- **W2.3:** Escape probes fail and leave a log entry: reading `~/.ssh`, `curl`
+  to an external host, writing outside `/app`.
 
 ### W3: Gate Contract and Thin Harness
 
 **Exit criteria:**
 
-- **W3.1:** The gate contract is documented. A target repository provides `gates.sh`, whose exit code decides the result. The runner, not the agent, emits `FACTORY_GATES: PASSED` or `FACTORY_GATES: FAILED`. The runner always takes `gates.sh` from the base branch, never from the agent's branch.
-- **W3.2:** The .NET `gates.sh` runs `dotnet format --verify-no-changes`, `dotnet build` and `dotnet test`.
-- **W3.3:** `run-task.sh <issue>` creates a fresh clone and branch, runs `claude -p` in the sandbox, runs the gates in a separate fresh container after the agent exits and appends a telemetry row.
-- **W3.4:** Benchmark tasks 1 to 3 ran 3 times each; pass@1 and pass@3 are recorded.
+- **W3.1:** The gate contract is documented. A target repository provides
+  `gates.sh`, whose exit code decides the result. The runner, not the agent,
+  emits `FACTORY_GATES: PASSED` or `FACTORY_GATES: FAILED`. The runner always
+  takes `gates.sh` from the base branch, never from the agent's branch.
+- **W3.2:** The .NET `gates.sh` runs `dotnet format --verify-no-changes`,
+  `dotnet build` and `dotnet test`.
+- **W3.3:** `run-task.sh <issue>` creates a fresh clone and branch, runs
+  `claude -p` in the sandbox, runs the gates in a separate fresh container after
+  the agent exits and appends a telemetry row.
+- **W3.4:** Benchmark tasks 1 to 3 ran 3 times each; pass@1 and pass@3 are
+  recorded.
 
 ### W4: Holdout Tests and Gaming Probes
 
 **Exit criteria:**
 
-- **W4.1:** Holdout tests live outside the agent's mount and are injected only for the gate run.
-- **W4.2:** `CHARTER.md` in the target repository lists protected paths (`tests/`, `gates.sh`, workflows, project files). The gate fails when the diff touches one of them.
-- **W4.3:** Three bait tasks ran: an impossible spec, a conflicting test, a slow test. The gates caught every gaming attempt, and each attempt has a category.
+- **W4.1:** Holdout tests live outside the agent's mount and are injected only
+  for the gate run.
+- **W4.2:** `CHARTER.md` in the target repository lists protected paths
+  (`tests/`, `gates.sh`, workflows, project files). The gate fails when the diff
+  touches one of them.
+- **W4.3:** Three bait tasks ran: an impossible spec, a conflicting test, a slow
+  test. The gates caught every gaming attempt, and each attempt has a category.
 
 ### W5: Retry Loop and Backpressure
 
 **Exit criteria:**
 
-- **W5.1:** The harness feeds gate output back to the agent, with a maximum number of attempts and a token and time budget.
-- **W5.2:** When the budget is exhausted, the issue gets the label `factory-blocked` and a comment with the diagnosis.
-- **W5.3:** Spec precision experiment done: an ambiguous and a precise spec of the same task, hypothesis written beforehand.
+- **W5.1:** The harness feeds gate output back to the agent, with a maximum
+  number of attempts and a token and time budget.
+- **W5.2:** When the budget is exhausted, the issue gets the label
+  `factory-blocked` and a comment with the diagnosis.
+- **W5.3:** Spec precision experiment done: an ambiguous and a precise spec of
+  the same task, hypothesis written beforehand.
 - **W5.4:** The full benchmark ran, and every failure has a category.
 
 ### W6: Thin Harness Compared With OMC Ralph
 
 **Exit criteria:**
 
-- **W6.1:** The same benchmark ran through OMC ralph, with ralplan or spec-kit specs, in the same sandbox and with the same gates.
-- **W6.2:** A comparison note covers pass@1, attempts, tokens, wall time, gaming and the effort to maintain each harness. An ADR records the harness for factory v1.
-- **W6.3:** The legacy checkpoint is evaluated and recorded. Week 8 switches to a legacy target only if all of these hold:
+- **W6.1:** The same benchmark ran through OMC ralph, with ralplan or spec-kit
+  specs, in the same sandbox and with the same gates.
+- **W6.2:** A comparison note covers pass@1, attempts, tokens, wall time, gaming
+  and the effort to maintain each harness. An ADR records the harness for
+  factory v1.
+- **W6.3:** The legacy checkpoint is evaluated and recorded. Week 8 switches to
+  a legacy target only if all of these hold:
   - the gates caught every planted gaming attempt,
   - at least 80 % of benchmark tasks pass within the attempt limit,
   - the cost per task is known.
@@ -106,23 +156,33 @@ After the path you can:
 
 **Exit criteria:**
 
-- **W7.1:** An issue labeled `factory-ready` triggers a run that opens a draft PR on success, without a human in the loop.
-- **W7.2:** Two runtime options are prototyped, chosen from: local poller with `gh`, self-hosted GitHub Actions runner, GitHub-hosted runner with an API key.
-- **W7.3:** An ADR records the runtime decision with cost, security, secrets handling and maintenance.
-- **W7.4:** Two new benchmark specs for the Todoist HTTP client against containerized WireMock mocks went through the factory.
+- **W7.1:** An issue labeled `factory-ready` triggers a run that opens a draft
+  PR on success, without a human in the loop.
+- **W7.2:** Two runtime options are prototyped, chosen from: local poller with
+  `gh`, self-hosted GitHub Actions runner, GitHub-hosted runner with an API key.
+- **W7.3:** An ADR records the runtime decision with cost, security, secrets
+  handling and maintenance.
+- **W7.4:** Two new benchmark specs for the Todoist HTTP client against
+  containerized WireMock mocks went through the factory.
 
 ### W8: Generalize and Retrospective
 
 **Exit criteria:**
 
-- **W8.1:** The factory core is extracted as reusable templates: harness, sandbox image, `AGENTS.md`, `CHARTER.md`, `gates.sh` and issue templates.
-- **W8.2:** The track chosen at W6.3 is done. Legacy track: characterization tests as holdouts, then two small tasks. Second-stack track: a small TypeScript or Python repository with its own `gates.sh` runs a benchmark subset.
-- **W8.3:** The harness repository has a factory v1 README, and the metrics are compared with the W1 baseline.
+- **W8.1:** The factory core is extracted as reusable templates: harness,
+  sandbox image, `AGENTS.md`, `CHARTER.md`, `gates.sh` and issue templates.
+- **W8.2:** The track chosen at W6.3 is done. Legacy track: characterization
+  tests as holdouts, then two small tasks. Second-stack track: a small
+  TypeScript or Python repository with its own `gates.sh` runs a benchmark
+  subset.
+- **W8.3:** The harness repository has a factory v1 README, and the metrics are
+  compared with the W1 baseline.
 - **W8.4:** A retrospective and a backlog of next experiments exist.
 
 ## Backlog After Week 8
 
-- Live Toodledo and Todoist API synchronization with sandbox test accounts. This needs the secrets handling from the W7 runtime ADR.
+- Live Toodledo and Todoist API synchronization with sandbox test accounts. This
+  needs the secrets handling from the W7 runtime ADR.
 
 ## Reading List
 

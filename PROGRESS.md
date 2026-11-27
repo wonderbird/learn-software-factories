@@ -7,7 +7,8 @@
 
 ## Exit Criteria
 
-Criteria are defined in [PLAN.md](PLAN.md). A criterion is done only with an evidence link.
+Criteria are defined in [PLAN.md](PLAN.md). A criterion is done only with an
+evidence link.
 
 | ID | Status | Evidence |
 | -- | ------ | -------- |
