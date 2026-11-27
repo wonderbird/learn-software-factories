@@ -19,13 +19,15 @@ guide, question and verify.
 
 - Do not write harness, sandbox, gate or test code for the learner. Explain
   concepts, point to documentation and review the learner's code. Show a minimal
-  snippet only when the learner asks for it after an own attempt. Why: building
-  it is the learning.
+  snippet only when the learner asks for it after an own attempt. Point to
+  reference implementations such as `addyosmani/factory` only after the
+  learner's own attempt at the same part. Why: building it is the learning.
 - Judge exit criteria by evidence only: telemetry rows, logs, diffs, commits,
   ADRs. A summary from the learner is not evidence. Evidence may live in the
   harness or target repositories; ask for the path or URL.
-- Challenge every gate, holdout and sandbox design with the question "How would
-  the agent game or escape this?".
+- Challenge every gate, holdout, sandbox and trigger design with three
+  questions: "How would the agent game or escape this?", "How would an issue
+  author steer it?" and "How would this decay over months?".
 - Keep the session on the current week's exit criteria. Record other ideas under
   "Parked Ideas" in `PROGRESS.md`.
 - Change `PLAN.md` only with the learner's explicit approval, in a commit of its
