@@ -3,8 +3,9 @@
 ## Current Position
 
 - **Week:** W1, in progress.
-- **Next step:** W1.4, revise the telemetry field definitions after the
-  directed reading, then write the JSON Schema. See
+- **Next step:** refine and apply the parked proposal to revise `PLAN.md`
+  and the tutor skill. Then W1.4: revise the telemetry field definitions and
+  write the JSON Schema. See
   [sessions/2026-12-10-w1.md](sessions/2026-12-10-w1.md).
 
 ## Exit Criteria
