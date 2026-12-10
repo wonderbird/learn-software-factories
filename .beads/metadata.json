@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "learn_software_factories",
+  "project_id": "e7856688-4492-4d15-b3f4-45c490a368a9"
+}
