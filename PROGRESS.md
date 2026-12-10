@@ -59,4 +59,46 @@ evidence link.
 
 ## Parked Ideas
 
-None yet.
+### Revise PLAN.md and the tutor skill for directed preparation
+
+Trigger: the first W1.4 attempt produced a telemetry field draft with eight
+major findings. About half were information gaps: the field meanings are
+defined only by later weeks (W3.4, W4.2, W5.1, W5.3, W6.1), and the tutor said
+no reading was needed. The other half were reasoning errors worth making:
+"not run" states, input and cache tokens, agent-written notes as untrusted
+input. Refine together in the next session before any edit.
+
+Proposed `PLAN.md` changes (own commit, learner approval required):
+
+1. Add a "Prepare" line to every criterion: reading, prior knowledge, time.
+2. Tag every criterion as design, build or measure, with a realistic time.
+   Design criteria need a minimum session length.
+3. Add a glossary that defines each telemetry field and failure category.
+4. Grow the telemetry schema per week: W1.4 holds only the fields W3 needs;
+   each later week adds the fields its criteria introduce.
+5. Add "Common Pitfalls" per week, filled from real sessions, so the plan can
+   be used to teach others.
+
+Proposed tutor skill changes:
+
+1. Choose criteria by readiness, not by available time. Say when the time is
+   too short, and offer a reading-only or mechanical session instead.
+2. Prepare, check, attempt: name the reading, ask one check question, then let
+   the learner attempt the task.
+3. Feedback protocol: an independent reviewer critiques each design artifact
+   first. The tutor re-checks its claims, labels each finding as information
+   gap or reasoning error, groups findings by root cause and works on one root
+   cause at a time.
+4. At close, the learner rates the session and names friction points; they
+   become pitfalls or skill changes with learner approval.
+5. Fading scaffolds: a worked example from another domain is allowed for
+   concepts the learner has not met.
+6. Hard cut: every session ends within the allocated time, including close.
+7. Plan and skill revisions are reasoned out by a reviewer subagent on the
+   most capable model tier with high effort. The skill names the requirement
+   and a tier alias, not a pinned model version. Open question: the learner is
+   not sure whether one subagent, several subagents or a team of teammates
+   suits this work best. Decide in the refinement session.
+8. Close reminder: the tutor reminds the learner of the close protocol before
+   the allocated time runs out. The close reserves enough time for a
+   reflection on the session, so the hard cut does not squeeze it out.
