@@ -2,8 +2,10 @@
 
 ## Current Position
 
-- **Week:** W1, not started.
-- **Next step:** W1.1.
+- **Week:** W1, in progress.
+- **Next step:** W1.4, revise the telemetry field definitions after the
+  directed reading, then write the JSON Schema. See
+  [sessions/2026-12-10-w1.md](sessions/2026-12-10-w1.md).
 
 ## Exit Criteria
 
@@ -74,6 +76,8 @@ Proposed `PLAN.md` changes (own commit, learner approval required):
 2. Tag every criterion as design, build or measure, with a realistic time.
    Design criteria need a minimum session length.
 3. Add a glossary that defines each telemetry field and failure category.
+   It must also define pass@1 and pass@3, including whether a run that
+   passes after a retry counts towards pass@1.
 4. Grow the telemetry schema per week: W1.4 holds only the fields W3 needs;
    each later week adds the fields its criteria introduce.
 5. Add "Common Pitfalls" per week, filled from real sessions, so the plan can
