@@ -6,7 +6,7 @@
 - **Next step:** refine and apply the parked proposal to revise `PLAN.md`
   and the tutor skill. Then W1.4: revise the telemetry field definitions and
   write the JSON Schema. See
-  [sessions/2026-12-10-w1.md](sessions/2026-12-10-w1.md).
+  [sessions/2026-12-11-w1.md](sessions/2026-12-11-w1.md).
 
 ## Exit Criteria
 
@@ -107,3 +107,14 @@ Proposed tutor skill changes:
 8. Close reminder: the tutor reminds the learner of the close protocol before
    the allocated time runs out. The close reserves enough time for a
    reflection on the session, so the hard cut does not squeeze it out.
+
+Friction points from the session on 2026-12-11, to fold into the proposal:
+
+- Learning from feedback instead of documentation is slow and unsatisfying
+  for the learner. The learner wants to learn a model from documentation
+  first and then check it. Pre-W5 terms (run, attempt, repetition, pass@k)
+  had no document to learn from, so the glossary comes first.
+- The tutor must watch the clock. At session start it asks for the end time
+  and checks the current time with `date` regularly. The learner stops at
+  6:10 at the latest in morning sessions. Reminder (item 8) and hard cut
+  (item 6) depend on this.
