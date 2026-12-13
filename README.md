@@ -12,6 +12,7 @@ requests.
 | [PROGRESS.md](PROGRESS.md) | Current position, status of each exit criterion with evidence, open decisions, baseline |
 | `sessions/` | One note per session, named `YYYY-MM-DD-wN.md` |
 | `decisions/` | Architecture decision records, for example harness and runtime choice |
+| `docs/` | Project knowledge, for example the research on [entry media](docs/entry-media.md) |
 | [.claude/skills/tutor/SKILL.md](.claude/skills/tutor/SKILL.md) | Tutor protocol for each session |
 
 ## Running a Session
